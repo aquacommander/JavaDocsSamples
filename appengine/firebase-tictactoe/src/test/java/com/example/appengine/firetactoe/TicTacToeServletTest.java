@@ -50,8 +50,6 @@ import org.mockito.MockitoAnnotations;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.lang.StringBuffer;
 import java.util.HashMap;
 import javax.servlet.RequestDispatcher;
@@ -82,7 +80,6 @@ public class TicTacToeServletTest {
 
   @Mock private HttpServletRequest mockRequest;
   @Mock private HttpServletResponse mockResponse;
-  private StringWriter responseWriter;
   protected Closeable dbSession;
   @Mock RequestDispatcher requestDispatcher;
 
@@ -105,12 +102,12 @@ public class TicTacToeServletTest {
     dbSession = ObjectifyService.begin();
 
     // Set up a fake HTTP response.
-    responseWriter = new StringWriter();
-    when(mockResponse.getWriter()).thenReturn(new PrintWriter(responseWriter));
     when(mockRequest.getRequestURL()).thenReturn(new StringBuffer("https://timbre/"));
     when(mockRequest.getRequestDispatcher("/WEB-INF/view/index.jsp")).thenReturn(requestDispatcher);
 
     servletUnderTest = new TicTacToeServlet();
+
+    helper.setEnvIsLoggedIn(true);
   }
 
   @After
@@ -120,17 +117,7 @@ public class TicTacToeServletTest {
   }
 
   @Test
-  public void doGet_loggedOut() throws Exception {
-    helper.setEnvIsLoggedIn(false);
-    servletUnderTest.doGet(mockRequest, mockResponse);
-
-    String response = responseWriter.toString();
-    assertThat(response).contains("sign in");
-  }
-
-  @Test
-  public void doGet_loggedIn_noGameKey() throws Exception {
-    helper.setEnvIsLoggedIn(true);
+  public void doGet_noGameKey() throws Exception {
     // Mock out the firebase response. See
     // http://g.co/dv/api-client-library/java/google-http-java-client/unit-testing
     MockHttpTransport mockHttpTransport = spy(new MockHttpTransport() {
@@ -167,8 +154,7 @@ public class TicTacToeServletTest {
   }
 
   @Test
-  public void doGet_loggedIn_existingGame() throws Exception {
-    helper.setEnvIsLoggedIn(true);
+  public void doGet_existingGame() throws Exception {
     // Mock out the firebase response. See
     // http://g.co/dv/api-client-library/java/google-http-java-client/unit-testing
     MockHttpTransport mockHttpTransport = spy(new MockHttpTransport() {
@@ -213,9 +199,7 @@ public class TicTacToeServletTest {
   }
 
   @Test
-  public void doGet_loggedIn_nonExistentGame() throws Exception {
-    helper.setEnvIsLoggedIn(true);
-
+  public void doGet_nonExistentGame() throws Exception {
     when(mockRequest.getParameter("gameKey")).thenReturn("does-not-exist");
 
     servletUnderTest.doGet(mockRequest, mockResponse);
