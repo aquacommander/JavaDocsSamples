@@ -50,7 +50,7 @@ public class UpdateDatasetAccess {
     ArrayList<Acl> acls = new ArrayList<>(dataset.getAcl());
     acls.add(newEntry);
 
-    //Update the dataset to use the new ACLs
+    // Update the dataset to use the new ACLs
     try {
       bigquery.update(dataset.toBuilder().setAcl(acls).build());
       System.out.println("Dataset Access Control updated successfully");
