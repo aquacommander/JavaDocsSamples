@@ -50,7 +50,7 @@ public class UpdateKeyRemoveLabels {
       CryptoKey key = CryptoKey.newBuilder().setName(cryptoKeyName.toString()).build();
 
       // Construct the field mask.
-      FieldMask fieldMask = FieldMaskUtil.fromString("rotation_period,next_rotation_time");
+      FieldMask fieldMask = FieldMaskUtil.fromString("labels");
 
       // Create the key.
       CryptoKey createdKey = client.updateCryptoKey(key, fieldMask);
