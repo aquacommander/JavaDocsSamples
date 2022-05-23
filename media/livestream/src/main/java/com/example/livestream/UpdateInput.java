@@ -18,11 +18,9 @@ package com.example.livestream;
 
 // [START livestream_update_input]
 
-import com.google.api.gax.longrunning.OperationFuture;
 import com.google.cloud.video.livestream.v1.Input;
 import com.google.cloud.video.livestream.v1.InputName;
 import com.google.cloud.video.livestream.v1.LivestreamServiceClient;
-import com.google.cloud.video.livestream.v1.OperationMetadata;
 import com.google.cloud.video.livestream.v1.PreprocessingConfig;
 import com.google.cloud.video.livestream.v1.PreprocessingConfig.Crop;
 import com.google.cloud.video.livestream.v1.UpdateInputRequest;
@@ -62,9 +60,8 @@ public class UpdateInput {
               .setUpdateMask(FieldMask.newBuilder().addPaths("preprocessing_config").build())
               .build();
 
-      OperationFuture<Input, OperationMetadata> call =
-          livestreamServiceClient.updateInputAsync(updateInputRequest);
-      Input result = call.get(1, TimeUnit.MINUTES);
+      Input result =
+          livestreamServiceClient.updateInputAsync(updateInputRequest).get(1, TimeUnit.MINUTES);
       System.out.println("Updated input: " + result.getName());
     }
   }

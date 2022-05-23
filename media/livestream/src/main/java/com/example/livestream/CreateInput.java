@@ -18,12 +18,10 @@ package com.example.livestream;
 
 // [START livestream_create_input]
 
-import com.google.api.gax.longrunning.OperationFuture;
 import com.google.cloud.video.livestream.v1.CreateInputRequest;
 import com.google.cloud.video.livestream.v1.Input;
 import com.google.cloud.video.livestream.v1.LivestreamServiceClient;
 import com.google.cloud.video.livestream.v1.LocationName;
-import com.google.cloud.video.livestream.v1.OperationMetadata;
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -53,9 +51,8 @@ public class CreateInput {
               .setInput(Input.newBuilder().setType(Input.Type.RTMP_PUSH).build())
               .build();
 
-      OperationFuture<Input, OperationMetadata> call =
-          livestreamServiceClient.createInputAsync(createInputRequest);
-      Input result = call.get(1, TimeUnit.MINUTES);
+      Input result =
+          livestreamServiceClient.createInputAsync(createInputRequest).get(1, TimeUnit.MINUTES);
       System.out.println("Input: " + result.getName());
     }
   }
