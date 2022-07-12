@@ -72,27 +72,6 @@ public class ConnectorConnectionPoolFactory extends ConnectionPoolFactory {
     config.addDataSourceProperty("ipTypes", "PUBLIC,PRIVATE");
     // [START cloud_sql_postgres_servlet_connect_unix]
 
-    // [END cloud_sql_postgres_servlet_connect_connector]
-    // [END cloud_sql_postgres_servlet_connect_unix]
-    // [START cloud_sql_postgres_servlet_auto_iam_authn]
-    // If connecting using automatic database authentication, follow the instructions for
-    // connecting using the connector, but set the DB_IAM_USER value to an IAM user or
-    // service account that has been given access to the database.
-    // See https://cloud.google.com/sql/docs/postgres/iam-logins for more details.
-    String dbIamUser = System.getenv("DB_IAM_USER");
-    if (dbIamUser != null) {
-      config.addDataSourceProperty("enableIamAuth", "true");
-      config.addDataSourceProperty("user", dbIamUser);
-      // Password must be set to a nonempty value to bypass driver validation errors.
-      config.addDataSourceProperty("password", "password");
-      // Explicitly set sslmode to disable to prevent driver from hanging.
-      // The Java Connector will handle SSL so it is unneccesary to enable it at the driver level.
-      config.addDataSourceProperty("sslmode", "disable");
-    }
-    // [END cloud_sql_postgres_servlet_auto_iam_authn]
-    // [START cloud_sql_postgres_servlet_connect_connector]
-    // [START cloud_sql_postgres_servlet_connect_unix]
-
 
     // ... Specify additional connection properties here.
     // [START_EXCLUDE]
