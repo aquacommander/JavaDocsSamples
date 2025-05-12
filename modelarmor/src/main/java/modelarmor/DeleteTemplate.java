@@ -40,6 +40,7 @@ public class DeleteTemplate {
 
   public static void deleteTemplate(String projectId, String locationId, String templateId)
       throws IOException {
+
     // Construct the API endpoint URL.
     String apiEndpoint = String.format("modelarmor.%s.rep.googleapis.com:443", locationId);
     ModelArmorSettings modelArmorSettings = ModelArmorSettings.newBuilder().setEndpoint(apiEndpoint)
